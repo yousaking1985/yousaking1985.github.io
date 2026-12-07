@@ -112,6 +112,29 @@ h1 span{color:var(--gold)}
 .shot .phone{width:216px; border-width:8px; border-radius:32px}
 .shot figcaption{margin-top:16px; color:var(--muted); font-size:13.5px}
 
+.slider{position:relative; padding-top:10px; max-width:420px; margin:0 auto}
+.sl-viewport{position:relative; height:496px}
+.slide{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; opacity:0; visibility:hidden;
+  transition:opacity .55s ease, visibility .55s ease; pointer-events:none}
+.slide.on{opacity:1; visibility:visible; pointer-events:auto}
+.sl-nav{position:absolute; top:240px; transform:translateY(-50%); width:40px; height:40px; padding:0; border-radius:50%;
+  display:grid; place-items:center; background:var(--card); border:1px solid var(--line2); color:var(--text); cursor:pointer;
+  transition:border-color .2s, color .2s, background .2s; z-index:3}
+.sl-nav:hover{border-color:rgba(var(--gold-rgb),.55); color:var(--gold); background:var(--card2)}
+.sl-nav:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.sl-nav svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+.sl-prev{inset-inline-start:0}
+.sl-next{inset-inline-end:0}
+.sl-prev svg{transform:rotate(180deg)}
+[dir="rtl"] .sl-prev svg{transform:none}
+[dir="rtl"] .sl-next svg{transform:rotate(180deg)}
+.sl-dots{display:flex; gap:8px; justify-content:center; margin-top:16px; flex-wrap:wrap}
+.sl-dot{width:8px; height:8px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.22); cursor:pointer;
+  transition:background .2s, width .2s, border-radius .2s}
+.sl-dot.on{background:var(--gold); width:22px; border-radius:99px}
+@media (max-width:520px){ .sl-nav{width:34px; height:34px} .sl-nav svg{width:15px; height:15px} .sl-viewport{height:496px} }
+@media (prefers-reduced-motion:reduce){ .slide{transition:none} }
+
 .band{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   border:1px solid rgba(79,209,224,.22); border-radius:26px; padding:40px 38px;
   display:grid; grid-template-columns:1.3fr .7fr; gap:32px; align-items:center}
@@ -236,8 +259,8 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
     </div>
 
     <div class="hero-art">
-      <div class="phone back"><img src="assets/shot-quran.webp" alt=""></div>
-      <div class="phone front"><img src="assets/shot-radio.webp" alt="YouSaKinG radio"></div>
+      <div class="phone back"><img src="assets/shot-quran.webp" data-src-ar="assets/shot-quran.webp" data-src-en="assets/en/shot-quran.webp" data-src-ar="assets/shot-quran.webp" data-src-en="assets/en/shot-quran.webp" data-src-ar="assets/shot-quran.webp" data-src-en="assets/en/shot-quran.webp" alt=""></div>
+      <div class="phone front"><img src="assets/shot-online.webp" data-src-ar="assets/shot-online.webp" data-src-en="assets/en/shot-online.webp" data-src-ar="assets/shot-online.webp" data-src-en="assets/en/shot-online.webp" data-src-ar="assets/shot-online.webp" data-src-en="assets/en/shot-online.webp" alt="YouSaKinG radio"></div>
     </div>
   </div>
 </section>
@@ -312,15 +335,72 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
       <p data-ar="لقطات من واجهة البرنامج نفسه — نفس الشكل اللي هيقابلك على جهازك."
          data-en="Screenshots from the app's own interface — the same look you get on your device.">لقطات من واجهة البرنامج نفسه — نفس الشكل اللي هيقابلك على جهازك.</p>
     </div>
-    <div class="shots">
-      <figure class="shot"><div class="phone"><img src="assets/shot-quran.webp" alt=""></div>
-        <figcaption data-ar="مكتبة القرآن" data-en="Quran library">مكتبة القرآن</figcaption></figure>
-      <figure class="shot"><div class="phone"><img src="assets/shot-radio.webp" alt=""></div>
-        <figcaption data-ar="الراديو" data-en="Radio">الراديو</figcaption></figure>
-      <figure class="shot"><div class="phone"><img src="assets/shot-player.webp" alt=""></div>
-        <figcaption data-ar="المشغل" data-en="Player">المشغل</figcaption></figure>
-      <figure class="shot"><div class="phone"><img src="assets/shot-sound.webp" alt=""></div>
-        <figcaption data-ar="الصوت والإكوالايزر" data-en="Sound &amp; equalizer">الصوت والإكوالايزر</figcaption></figure>
+    <div class="slider" data-slider data-interval="3000" role="group" aria-roledescription="carousel" aria-label="شاشات البرنامج">
+      <div class="sl-viewport">
+        <figure class="shot slide on"><div class="phone"><img src="assets/shot-player.webp" data-src-ar="assets/shot-player.webp" data-src-en="assets/en/shot-player.webp" data-src-ar="assets/shot-player.webp" data-src-en="assets/en/shot-player.webp" alt="" width="560" height="1244"></div>
+          <figcaption data-ar="المشغل" data-en="Player">المشغل</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/shot-library.webp" data-src-ar="assets/shot-library.webp" data-src-en="assets/en/shot-library.webp" data-src-ar="assets/shot-library.webp" data-src-en="assets/en/shot-library.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="المكتبة" data-en="Library">المكتبة</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/shot-sound.webp" data-src-ar="assets/shot-sound.webp" data-src-en="assets/en/shot-sound.webp" data-src-ar="assets/shot-sound.webp" data-src-en="assets/en/shot-sound.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="الصوت" data-en="Sound">الصوت</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/shot-online.webp" data-src-ar="assets/shot-online.webp" data-src-en="assets/en/shot-online.webp" data-src-ar="assets/shot-online.webp" data-src-en="assets/en/shot-online.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="أونلاين" data-en="Online">أونلاين</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/shot-look.webp" data-src-ar="assets/shot-look.webp" data-src-en="assets/en/shot-look.webp" data-src-ar="assets/shot-look.webp" data-src-en="assets/en/shot-look.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="المظهر" data-en="Appearance">المظهر</figcaption></figure>
+      </div>
+      <button class="sl-nav sl-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="sl-nav sl-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="sl-dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="colors">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="ألوان البرنامج" data-en="APP COLORS">ألوان البرنامج</span>
+      <h2 data-ar="اختار اللون اللي يعجبك" data-en="Pick the color you like">اختار اللون اللي يعجبك</h2>
+      <p data-ar="البرنامج بيجي بألوان جاهزة — تغيّرها في أي وقت من تبويب «المظهر»، والشكل كله بيتغير معاها."
+         data-en="The app comes with ready-made colors — switch them anytime from the Appearance tab and the whole look follows.">البرنامج بيجي بألوان جاهزة — تغيّرها في أي وقت من تبويب «المظهر»، والشكل كله بيتغير معاها.</p>
+    </div>
+    <div class="slider" data-slider data-interval="2400" role="group" aria-roledescription="carousel" aria-label="ألوان البرنامج">
+      <div class="sl-viewport">
+        <figure class="shot slide on"><div class="phone"><img src="assets/theme-yousa.webp" data-src-ar="assets/theme-yousa.webp" data-src-en="assets/en/theme-yousa.webp" alt="" width="560" height="1244"></div>
+          <figcaption data-ar="YouSa" data-en="YouSa">YouSa</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-sunset.webp" data-src-ar="assets/theme-sunset.webp" data-src-en="assets/en/theme-sunset.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="غروب" data-en="Sunset">غروب</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-ocean.webp" data-src-ar="assets/theme-ocean.webp" data-src-en="assets/en/theme-ocean.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="محيط" data-en="Ocean">محيط</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-forest.webp" data-src-ar="assets/theme-forest.webp" data-src-en="assets/en/theme-forest.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="غابة" data-en="Forest">غابة</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-neon.webp" data-src-ar="assets/theme-neon.webp" data-src-en="assets/en/theme-neon.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="نيون" data-en="Neon">نيون</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-rose.webp" data-src-ar="assets/theme-rose.webp" data-src-en="assets/en/theme-rose.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="وردي" data-en="Rose">وردي</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-violet.webp" data-src-ar="assets/theme-violet.webp" data-src-en="assets/en/theme-violet.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="بنفسجي" data-en="Violet">بنفسجي</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-gold.webp" data-src-ar="assets/theme-gold.webp" data-src-en="assets/en/theme-gold.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="ذهبي" data-en="Gold">ذهبي</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-mint.webp" data-src-ar="assets/theme-mint.webp" data-src-en="assets/en/theme-mint.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="نعناع" data-en="Mint">نعناع</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-crimson.webp" data-src-ar="assets/theme-crimson.webp" data-src-en="assets/en/theme-crimson.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="قرمزي" data-en="Crimson">قرمزي</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-sky.webp" data-src-ar="assets/theme-sky.webp" data-src-en="assets/en/theme-sky.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="سما" data-en="Sky">سما</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-coffee.webp" data-src-ar="assets/theme-coffee.webp" data-src-en="assets/en/theme-coffee.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="قهوة" data-en="Coffee">قهوة</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-midnight.webp" data-src-ar="assets/theme-midnight.webp" data-src-en="assets/en/theme-midnight.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="منتصف الليل" data-en="Midnight">منتصف الليل</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-berry.webp" data-src-ar="assets/theme-berry.webp" data-src-en="assets/en/theme-berry.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="توت" data-en="Berry">توت</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-burgundy.webp" data-src-ar="assets/theme-burgundy.webp" data-src-en="assets/en/theme-burgundy.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="برجندي" data-en="Burgundy">برجندي</figcaption></figure>
+        <figure class="shot slide"><div class="phone"><img src="assets/theme-petrol.webp" data-src-ar="assets/theme-petrol.webp" data-src-en="assets/en/theme-petrol.webp" alt="" width="560" height="1244" loading="lazy"></div>
+          <figcaption data-ar="بترولي" data-en="Petrol">بترولي</figcaption></figure>
+      </div>
+      <button class="sl-nav sl-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="sl-nav sl-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="sl-dots"></div>
     </div>
   </div>
 </section>
@@ -453,6 +533,10 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
     lang = l;
     var html = document.documentElement;
     html.lang = l; html.dir = l === 'en' ? 'ltr' : 'rtl';
+    document.querySelectorAll('[data-src-ar]').forEach(function(el){
+      var src = el.getAttribute('data-src-' + l);
+      if (src && el.getAttribute('src') !== src) el.setAttribute('src', src);
+    });
     document.querySelectorAll('[data-ar]').forEach(function(el){
       var v = el.getAttribute('data-' + l);
       if (v != null) el.innerHTML = v;
@@ -507,6 +591,68 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
       renderVersion(lastInfo);
     })
     .catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false, addEventListener:null};
+  function init(root){
+    var slides = [].slice.call(root.querySelectorAll('.slide'));
+    if (!slides.length) return;
+    var dotsWrap = root.querySelector('.sl-dots');
+    var step = parseInt(root.getAttribute('data-interval'), 10) || 3000;
+    var i = 0, timer = null, held = false, inView = false;
+    var dots = slides.map(function(_, n){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sl-dot';
+      b.setAttribute('aria-label', (n + 1) + ' / ' + slides.length);
+      b.addEventListener('click', function(){ show(n); restart(); });
+      dotsWrap.appendChild(b);
+      return b;
+    });
+    function show(n){
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function(sl, k){
+        var on = k === i;
+        sl.classList.toggle('on', on);
+        sl.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      dots.forEach(function(d, k){
+        d.classList.toggle('on', k === i);
+        if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+    function start(){
+      stop();
+      if (reduce.matches || held || !inView || document.hidden) return;
+      timer = setInterval(function(){ show(i + 1); }, step);
+    }
+    function restart(){ start(); }
+    function go(d){ show(i + d); restart(); }
+    root.querySelector('.sl-next').addEventListener('click', function(){ go(1); });
+    root.querySelector('.sl-prev').addEventListener('click', function(){ go(-1); });
+    root.addEventListener('mouseenter', function(){ held = true; stop(); });
+    root.addEventListener('mouseleave', function(){ held = false; start(); });
+    root.addEventListener('focusin', function(){ held = true; stop(); });
+    root.addEventListener('focusout', function(){ held = false; start(); });
+    root.addEventListener('touchstart', function(){ held = true; stop(); }, {passive:true});
+    root.addEventListener('touchend', function(){ setTimeout(function(){ held = false; start(); }, 4000); }, {passive:true});
+    root.addEventListener('keydown', function(e){
+      var rtl = document.documentElement.dir === 'rtl';
+      if (e.key === 'ArrowLeft') { go(rtl ? 1 : -1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { go(rtl ? -1 : 1); e.preventDefault(); }
+    });
+    if (reduce.addEventListener) reduce.addEventListener('change', start);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ inView = en.isIntersecting; if (inView) start(); else stop(); });
+      }, {threshold: 0.2}).observe(root);
+    } else { inView = true; }
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else start(); });
+    show(0);
+  }
+  [].forEach.call(document.querySelectorAll('[data-slider]'), init);
 })();
 </script>
 </body>
