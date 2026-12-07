@@ -113,10 +113,10 @@ h1 span{color:var(--gold)}
 .shot figcaption{margin-top:16px; color:var(--muted); font-size:13.5px}
 
 .slider{position:relative; padding-top:10px; max-width:420px; margin:0 auto}
-.sl-viewport{position:relative; height:496px}
-.slide{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; opacity:0; visibility:hidden;
-  transition:opacity .55s ease, visibility .55s ease; pointer-events:none}
-.slide.on{opacity:1; visibility:visible; pointer-events:auto}
+.sl-viewport{position:relative; height:496px; overflow:hidden}
+.sl-track{display:flex; height:100%; will-change:transform;
+  transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.slide{flex:0 0 100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-start}
 .sl-nav{position:absolute; top:240px; transform:translateY(-50%); width:40px; height:40px; padding:0; border-radius:50%;
   display:grid; place-items:center; background:var(--card); border:1px solid var(--line2); color:var(--text); cursor:pointer;
   transition:border-color .2s, color .2s, background .2s; z-index:3}
@@ -133,7 +133,6 @@ h1 span{color:var(--gold)}
   transition:background .2s, width .2s, border-radius .2s}
 .sl-dot.on{background:var(--gold); width:22px; border-radius:99px}
 @media (max-width:520px){ .sl-nav{width:34px; height:34px} .sl-nav svg{width:15px; height:15px} .sl-viewport{height:496px} }
-@media (prefers-reduced-motion:reduce){ .slide{transition:none} }
 
 .band{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   border:1px solid rgba(79,209,224,.22); border-radius:26px; padding:40px 38px;
@@ -335,8 +334,9 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
       <p data-ar="لقطات من واجهة البرنامج نفسه — نفس الشكل اللي هيقابلك على جهازك."
          data-en="Screenshots from the app's own interface — the same look you get on your device.">لقطات من واجهة البرنامج نفسه — نفس الشكل اللي هيقابلك على جهازك.</p>
     </div>
-    <div class="slider" data-slider data-interval="3000" role="group" aria-roledescription="carousel" aria-label="شاشات البرنامج">
+    <div class="slider" data-slider data-interval="5000" role="group" aria-roledescription="carousel" aria-label="شاشات البرنامج">
       <div class="sl-viewport">
+        <div class="sl-track">
         <figure class="shot slide on"><div class="phone"><img src="assets/shot-player.webp" data-src-ar="assets/shot-player.webp" data-src-en="assets/en/shot-player.webp" data-src-ar="assets/shot-player.webp" data-src-en="assets/en/shot-player.webp" alt="" width="560" height="1244"></div>
           <figcaption data-ar="المشغل" data-en="Player">المشغل</figcaption></figure>
         <figure class="shot slide"><div class="phone"><img src="assets/shot-library.webp" data-src-ar="assets/shot-library.webp" data-src-en="assets/en/shot-library.webp" data-src-ar="assets/shot-library.webp" data-src-en="assets/en/shot-library.webp" alt="" width="560" height="1244" loading="lazy"></div>
@@ -347,6 +347,7 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
           <figcaption data-ar="أونلاين" data-en="Online">أونلاين</figcaption></figure>
         <figure class="shot slide"><div class="phone"><img src="assets/shot-look.webp" data-src-ar="assets/shot-look.webp" data-src-en="assets/en/shot-look.webp" data-src-ar="assets/shot-look.webp" data-src-en="assets/en/shot-look.webp" alt="" width="560" height="1244" loading="lazy"></div>
           <figcaption data-ar="المظهر" data-en="Appearance">المظهر</figcaption></figure>
+        </div>
       </div>
       <button class="sl-nav sl-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button class="sl-nav sl-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -363,8 +364,9 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
       <p data-ar="البرنامج بيجي بألوان جاهزة — تغيّرها في أي وقت من تبويب «المظهر»، والشكل كله بيتغير معاها."
          data-en="The app comes with ready-made colors — switch them anytime from the Appearance tab and the whole look follows.">البرنامج بيجي بألوان جاهزة — تغيّرها في أي وقت من تبويب «المظهر»، والشكل كله بيتغير معاها.</p>
     </div>
-    <div class="slider" data-slider data-interval="2400" role="group" aria-roledescription="carousel" aria-label="ألوان البرنامج">
+    <div class="slider" data-slider data-interval="4000" role="group" aria-roledescription="carousel" aria-label="ألوان البرنامج">
       <div class="sl-viewport">
+        <div class="sl-track">
         <figure class="shot slide on"><div class="phone"><img src="assets/theme-yousa.webp" data-src-ar="assets/theme-yousa.webp" data-src-en="assets/en/theme-yousa.webp" alt="" width="560" height="1244"></div>
           <figcaption data-ar="YouSa" data-en="YouSa">YouSa</figcaption></figure>
         <figure class="shot slide"><div class="phone"><img src="assets/theme-sunset.webp" data-src-ar="assets/theme-sunset.webp" data-src-en="assets/en/theme-sunset.webp" alt="" width="560" height="1244" loading="lazy"></div>
@@ -397,6 +399,7 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
           <figcaption data-ar="برجندي" data-en="Burgundy">برجندي</figcaption></figure>
         <figure class="shot slide"><div class="phone"><img src="assets/theme-petrol.webp" data-src-ar="assets/theme-petrol.webp" data-src-en="assets/en/theme-petrol.webp" alt="" width="560" height="1244" loading="lazy"></div>
           <figcaption data-ar="بترولي" data-en="Petrol">بترولي</figcaption></figure>
+        </div>
       </div>
       <button class="sl-nav sl-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <button class="sl-nav sl-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -537,6 +540,7 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
       var src = el.getAttribute('data-src-' + l);
       if (src && el.getAttribute('src') !== src) el.setAttribute('src', src);
     });
+    if (document.dispatchEvent) document.dispatchEvent(new Event('yk-dir'));
     document.querySelectorAll('[data-ar]').forEach(function(el){
       var v = el.getAttribute('data-' + l);
       if (v != null) el.innerHTML = v;
@@ -596,21 +600,35 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
 <script>
 (function(){
   function init(root){
+    var track = root.querySelector('.sl-track');
     var slides = [].slice.call(root.querySelectorAll('.slide'));
-    if (!slides.length) return;
+    if (!track || !slides.length) return;
     var dotsWrap = root.querySelector('.sl-dots');
-    var step = parseInt(root.getAttribute('data-interval'), 10) || 3000;
+    var step = parseInt(root.getAttribute('data-interval'), 10) || 5000;
     var i = 0, timer = null, started = false, pausedUntil = 0;
     var dots = slides.map(function(_, n){
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'sl-dot';
       b.setAttribute('aria-label', (n + 1) + ' / ' + slides.length);
-      b.addEventListener('click', function(){ show(n); });
+      b.addEventListener('click', function(){ show(n); hold(5000); });
       dotsWrap.appendChild(b);
       return b;
     });
-    function show(n){
+    function rtl(){ return document.documentElement.dir === 'rtl'; }
+    function place(animate){
+      var pct = i * 100 * (rtl() ? 1 : -1);
+      if (animate === false){
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(' + pct + '%)';
+        void track.offsetWidth;
+        track.style.transition = '';
+      } else {
+        track.style.transform = 'translateX(' + pct + '%)';
+      }
+    }
+    function show(n, animate){
       i = (n + slides.length) % slides.length;
+      place(animate);
       slides.forEach(function(sl, k){
         var on = k === i;
         sl.classList.toggle('on', on);
@@ -628,11 +646,7 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
         loop();
       }, step);
     }
-    function start(){
-      if (started) return;
-      started = true;
-      loop();
-    }
+    function start(){ if (started) return; started = true; loop(); }
     function hold(ms){ pausedUntil = Date.now() + ms; }
     function release(){ pausedUntil = 0; }
     root.querySelector('.sl-next').addEventListener('click', function(){ show(i + 1); hold(5000); });
@@ -644,9 +658,8 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
     root.addEventListener('touchstart', function(){ hold(5000); }, {passive:true});
     root.addEventListener('touchend', function(){ hold(5000); }, {passive:true});
     root.addEventListener('keydown', function(e){
-      var rtl = document.documentElement.dir === 'rtl';
-      if (e.key === 'ArrowLeft') { show(i + (rtl ? 1 : -1)); hold(5000); e.preventDefault(); }
-      else if (e.key === 'ArrowRight') { show(i + (rtl ? -1 : 1)); hold(5000); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(i + (rtl() ? 1 : -1)); hold(5000); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { show(i + (rtl() ? -1 : 1)); hold(5000); e.preventDefault(); }
     });
     if ('IntersectionObserver' in window) {
       try {
@@ -656,7 +669,8 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
       } catch(e){}
     }
     setTimeout(start, 1200);
-    show(0);
+    document.addEventListener('yk-dir', function(){ place(false); });
+    show(0, false);
   }
   [].forEach.call(document.querySelectorAll('[data-slider]'), init);
 })();
