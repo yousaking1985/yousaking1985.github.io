@@ -595,18 +595,17 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
 </script>
 <script>
 (function(){
-  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false, addEventListener:null};
   function init(root){
     var slides = [].slice.call(root.querySelectorAll('.slide'));
     if (!slides.length) return;
     var dotsWrap = root.querySelector('.sl-dots');
     var step = parseInt(root.getAttribute('data-interval'), 10) || 3000;
-    var i = 0, timer = null, held = false, inView = false;
+    var i = 0, timer = null, started = false, pausedUntil = 0;
     var dots = slides.map(function(_, n){
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'sl-dot';
       b.setAttribute('aria-label', (n + 1) + ' / ' + slides.length);
-      b.addEventListener('click', function(){ show(n); restart(); });
+      b.addEventListener('click', function(){ show(n); });
       dotsWrap.appendChild(b);
       return b;
     });
@@ -622,34 +621,41 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
         if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
     }
-    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
-    function start(){
-      stop();
-      if (reduce.matches || held || !inView || document.hidden) return;
-      timer = setInterval(function(){ show(i + 1); }, step);
+    function loop(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        if (Date.now() >= pausedUntil) show(i + 1);
+        loop();
+      }, step);
     }
-    function restart(){ start(); }
-    function go(d){ show(i + d); restart(); }
-    root.querySelector('.sl-next').addEventListener('click', function(){ go(1); });
-    root.querySelector('.sl-prev').addEventListener('click', function(){ go(-1); });
-    root.addEventListener('mouseenter', function(){ held = true; stop(); });
-    root.addEventListener('mouseleave', function(){ held = false; start(); });
-    root.addEventListener('focusin', function(){ held = true; stop(); });
-    root.addEventListener('focusout', function(){ held = false; start(); });
-    root.addEventListener('touchstart', function(){ held = true; stop(); }, {passive:true});
-    root.addEventListener('touchend', function(){ setTimeout(function(){ held = false; start(); }, 4000); }, {passive:true});
+    function start(){
+      if (started) return;
+      started = true;
+      loop();
+    }
+    function hold(ms){ pausedUntil = Date.now() + ms; }
+    function release(){ pausedUntil = 0; }
+    root.querySelector('.sl-next').addEventListener('click', function(){ show(i + 1); hold(5000); });
+    root.querySelector('.sl-prev').addEventListener('click', function(){ show(i - 1); hold(5000); });
+    root.addEventListener('mouseenter', function(){ hold(5000); });
+    root.addEventListener('mouseleave', release);
+    root.addEventListener('focusin', function(){ hold(5000); });
+    root.addEventListener('focusout', release);
+    root.addEventListener('touchstart', function(){ hold(5000); }, {passive:true});
+    root.addEventListener('touchend', function(){ hold(5000); }, {passive:true});
     root.addEventListener('keydown', function(e){
       var rtl = document.documentElement.dir === 'rtl';
-      if (e.key === 'ArrowLeft') { go(rtl ? 1 : -1); e.preventDefault(); }
-      else if (e.key === 'ArrowRight') { go(rtl ? -1 : 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(i + (rtl ? 1 : -1)); hold(5000); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { show(i + (rtl ? -1 : 1)); hold(5000); e.preventDefault(); }
     });
-    if (reduce.addEventListener) reduce.addEventListener('change', start);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function(entries){
-        entries.forEach(function(en){ inView = en.isIntersecting; if (inView) start(); else stop(); });
-      }, {threshold: 0.2}).observe(root);
-    } else { inView = true; }
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else start(); });
+      try {
+        new IntersectionObserver(function(entries){
+          for (var k = 0; k < entries.length; k++) if (entries[k].isIntersecting) start();
+        }, {threshold: 0.01, rootMargin: '400px 0px 400px 0px'}).observe(root);
+      } catch(e){}
+    }
+    setTimeout(start, 1200);
     show(0);
   }
   [].forEach.call(document.querySelectorAll('[data-slider]'), init);
