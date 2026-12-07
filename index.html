@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouSaKinG — مشغّل الموسيقى والراديو والقرآن</title>
+<meta name="description" content="YouSaKinG: تطبيق أندرويد مجاني لموسيقاك المحلية، أكثر من 255 محطة راديو مباشرة، ومكتبة قرآن بـ245 قارئ. حمّل آخر إصدار APK مباشرة.">
+<meta name="theme-color" content="#1e1e1e">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://yousaking1985.github.io/">
+<meta property="og:url" content="https://yousaking1985.github.io/">
+<meta property="og:title" content="YouSaKinG — مشغّل الموسيقى والراديو والقرآن">
+<meta property="og:description" content="موسيقاك، 255 محطة راديو، ومكتبة قرآن بـ245 قارئ — في تطبيق أندرويد واحد. تحميل مباشر.">
+<meta property="og:image" content="https://yousaking1985.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yousaking1985.github.io/assets/og.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1e1e1e; --bg2:#242424; --card:#262626; --card2:#2d2d2d;
+  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.16);
+  --gold:#4fd1e0; --gold2:#80dee9; --gold-rgb:79,209,224; --text:#f5f5f5; --muted:#a0a0a0;
+  --radius:20px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; overflow-x:hidden}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Cairo,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+.glow{position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(680px 380px at 78% -6%, rgba(255,255,255,.055), transparent 65%),
+    radial-gradient(700px 420px at 10% 8%, rgba(255,255,255,.035), transparent 70%);
+}
+header.nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+  background:rgba(30,30,30,.82); border-bottom:1px solid var(--line);}
+.nav-in{display:flex; align-items:center; gap:18px; height:68px; max-width:var(--max); margin:0 auto; padding:0 22px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:.2px}
+.brand img{width:34px; height:34px; border-radius:9px}
+.nav-links{display:flex; gap:26px; margin-inline-start:26px; font-size:14.5px; color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-end{margin-inline-start:auto; display:flex; align-items:center; gap:10px}
+.lang{background:transparent; color:var(--text); border:1px solid var(--line2); border-radius:999px;
+  padding:7px 15px; font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer}
+.lang:hover{border-color:var(--gold); color:var(--gold)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:14px;
+  padding:15px 26px; font-weight:700; font-size:16px; border:1px solid transparent; cursor:pointer;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1b1330;
+  box-shadow:0 10px 26px -10px rgba(var(--gold-rgb),.75), inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-gold:hover{box-shadow:0 14px 32px -10px rgba(var(--gold-rgb),.9), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-ghost{background:rgba(255,255,255,.04); border-color:var(--line2); color:var(--text)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.btn.sm{padding:10px 18px; font-size:14px; border-radius:11px}
+
+main{position:relative; z-index:1}
+section{padding:74px 0; scroll-margin-top:80px}
+.hero{padding:70px 0 40px}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center}
+.chip{display:inline-flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600; color:var(--gold);
+  background:rgba(var(--gold-rgb),.09); border:1px solid rgba(var(--gold-rgb),.28); padding:7px 15px; border-radius:999px}
+.chip .dot{width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(var(--gold-rgb),.16)}
+h1{font-size:clamp(27px,3.5vw,44px); line-height:1.3; font-weight:800; margin:20px 0 16px; letter-spacing:-.3px; text-wrap:balance}
+h1 span{color:var(--gold)}
+.lead{font-size:clamp(16px,1.6vw,18.5px); color:#d4d4d4; margin:0 0 30px; max-width:560px}
+.cta{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.btn-gold .sub{font-weight:600; font-size:13px; opacity:.75; padding-inline-start:10px; border-inline-start:1px solid rgba(27,19,48,.25); margin-inline-start:2px}
+.meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin:26px 0 0; padding:0; list-style:none; color:var(--muted); font-size:13.5px}
+.meta li{display:flex; align-items:center; gap:7px}
+.meta svg{width:15px; height:15px; stroke:var(--gold); fill:none; stroke-width:2}
+.hero-art{position:relative; display:flex; justify-content:center; align-items:flex-end; min-height:520px; isolation:isolate}
+.hero-art::before{content:''; position:absolute; z-index:0; width:460px; height:460px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.075), rgba(255,255,255,.02) 55%, transparent 70%); filter:blur(6px)}
+.phone{border:9px solid #3a3a3a; border-radius:38px; overflow:hidden; background:#000;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06), inset 0 0 0 1px rgba(255,255,255,.05);
+  width:262px; flex:none}
+.phone img{width:100%; height:auto; display:block}
+.phone.back{position:absolute; width:212px; transform:translate(calc(-1 * clamp(92px,11vw,128px)),44px) rotate(-9deg); opacity:.96; filter:saturate(.95)}
+[dir="ltr"] .phone.back{transform:translate(clamp(92px,11vw,128px),44px) rotate(9deg)}
+.phone.front{position:relative; z-index:2; transform:rotate(-2deg)}
+[dir="ltr"] .phone.front{transform:rotate(2deg)}
+
+.section-head{max-width:680px; margin:0 auto 46px; text-align:center}
+.section-head h2{font-size:clamp(26px,3.2vw,38px); font-weight:800; margin:0 0 12px; letter-spacing:-.3px}
+.section-head p{color:var(--muted); margin:0; font-size:16px}
+.kicker{color:var(--gold); font-weight:700; font-size:13.5px; letter-spacing:.6px; margin-bottom:10px; display:block}
+
+.features{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.fcard{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+  border-radius:var(--radius); padding:24px 22px; min-height:0; transition:border-color .2s, transform .2s}
+.fcard:hover{border-color:rgba(var(--gold-rgb),.35); transform:translateY(-3px)}
+.fcard .ico{width:44px; height:44px; border-radius:13px; display:grid; place-items:center; margin-bottom:16px;
+  background:rgba(var(--gold-rgb),.1); border:1px solid rgba(var(--gold-rgb),.22)}
+.fcard .ico svg{width:22px; height:22px; stroke:var(--gold); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.fcard h3{margin:0 0 7px; font-size:16.5px; font-weight:700}
+.fcard p{margin:0; color:var(--muted); font-size:14px; line-height:1.65}
+
+.shots{display:flex; gap:22px; overflow-x:auto; padding:10px 4px 26px; scroll-snap-type:x mandatory; justify-content:center}
+.shots::-webkit-scrollbar{height:6px}
+.shots::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16); border-radius:99px}
+.shot{scroll-snap-align:center; flex:none; text-align:center; margin:0}
+.shot .phone{width:216px; border-width:8px; border-radius:32px}
+.shot figcaption{margin-top:16px; color:var(--muted); font-size:13.5px}
+
+.band{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  border:1px solid rgba(79,209,224,.22); border-radius:26px; padding:40px 38px;
+  display:grid; grid-template-columns:1.3fr .7fr; gap:32px; align-items:center}
+.band h2{margin:0 0 10px; font-size:clamp(22px,2.6vw,30px); font-weight:800}
+.band p{margin:0; color:#d8d8d8; font-size:15.5px}
+.vbox{background:rgba(0,0,0,.55); border:1px solid var(--line2); border-radius:18px; padding:22px}
+.vrow{display:flex; justify-content:space-between; align-items:center; gap:14px; font-size:14px; padding:7px 0}
+.vrow + .vrow{border-top:1px dashed rgba(255,255,255,.1)}
+.vrow span:first-child{color:var(--muted)}
+.vrow b{font-weight:700}
+
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:s}
+.step{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px; position:relative}
+.step .n{width:34px; height:34px; border-radius:10px; background:rgba(var(--gold-rgb),.12); color:var(--gold);
+  display:grid; place-items:center; font-weight:800; font-size:15px; margin-bottom:14px;
+  border:1px solid rgba(var(--gold-rgb),.28)}
+.step h3{margin:0 0 6px; font-size:16px; font-weight:700}
+.step p{margin:0; color:var(--muted); font-size:14px}
+
+
+.faq{max-width:820px; margin:0 auto}
+.faq details{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:0; margin-bottom:12px; overflow:hidden}
+.faq summary{cursor:pointer; padding:18px 22px; font-weight:700; font-size:15.5px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+'; color:var(--gold); font-size:22px; line-height:1; font-weight:600}
+.faq details[open] summary::after{content:'−'}
+.faq .ans{padding:0 22px 20px; color:var(--muted); font-size:14.5px}
+.devcard{display:flex; align-items:center; gap:16px; background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line); border-radius:18px; padding:18px 22px}
+.devcard img{width:46px; height:46px; border-radius:12px; flex:none}
+.devname{font-weight:800; font-size:16px; line-height:1.4}
+.devsub{color:var(--muted); font-size:13.5px; line-height:1.4}
+.devcard .btn{margin-inline-start:auto}
+.devcard .btn svg{width:16px; height:16px; border-radius:4px}
+@media (max-width:560px){
+  .devcard{flex-wrap:wrap; gap:12px 14px; padding:16px 18px}
+  .devcard .btn{margin-inline-start:0; width:100%}
+}
+footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
+.foot{display:flex; flex-wrap:wrap; align-items:center; gap:18px; justify-content:space-between; color:var(--muted); font-size:13.5px}
+.foot .brand{font-size:16px}
+.foot .brand img{width:28px; height:28px; border-radius:8px}
+.foot-links{display:flex; gap:20px; flex-wrap:wrap; align-items:center}
+.foot-links a:hover{color:var(--gold)}
+.foot-links a.fb{display:inline-flex; align-items:center; gap:7px}
+.foot-links a.fb svg{width:17px; height:17px; border-radius:4px; flex:none}
+.credit{text-align:end; line-height:1.55}
+.credit b{color:var(--text); font-weight:700}
+
+@media (max-width:1100px){
+  .phone.back{width:196px; transform:translate(-84px,38px) rotate(-8deg)}
+  [dir="ltr"] .phone.back{transform:translate(84px,38px) rotate(8deg)}
+}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr; gap:8px}
+  .hero-art{min-height:auto; margin-top:26px; justify-content:center}
+  .phone{width:230px} .phone.back{width:190px; transform:translate(-74px,24px) rotate(-7deg)}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .shots{justify-content:flex-start}
+  .band{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (max-width:560px){
+  section{padding:54px 0}
+  .hero{padding:38px 0 20px}
+  .phone{width:206px} .phone.back{width:164px; transform:translate(-62px,20px) rotate(-7deg)}
+  .features{grid-template-columns:1fr}
+  .band{padding:28px 22px}
+  .hero-art::before{width:300px; height:300px}
+  .btn{padding:14px 20px; font-size:15px}
+  .brand span{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="assets/icon-192.png" alt="YouSaKinG"><span>YouSaKinG</span></a>
+    <nav class="nav-links">
+      <a href="#features" data-ar="المميزات" data-en="Features">المميزات</a>
+      <a href="#screens" data-ar="صور البرنامج" data-en="Screenshots">صور البرنامج</a>
+      <a href="#install" data-ar="التثبيت" data-en="Install">التثبيت</a>
+    </nav>
+    <div class="nav-end">
+      <button class="lang" id="langBtn" type="button">EN</button>
+      <a class="btn btn-gold sm" id="navDl" href="https://github.com/yousaking1985/YouSaKinG-Updates/releases/latest/download/YouSaKinG.apk"
+         data-ar="تحميل" data-en="Download">تحميل</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="chip"><span class="dot"></span><span id="verChip">الإصدار 5.3.8 · محدَّث اليوم</span></span>
+      <h1 data-ar="موسيقاك، الراديو، والقرآن<br><span>في تطبيق واحد.</span>"
+          data-en="Your music, live radio<br>and Quran <span>in one app.</span>">موسيقاك، الراديو، والقرآن<br><span>في تطبيق واحد.</span></h1>
+      <p class="lead"
+         data-ar="YouSaKinG بيجمع أغانيك اللي على جهازك، وأكثر من 250 محطة راديو مباشرة، ومكتبة قرآن كاملة بأكثر من 240 قارئ — في تطبيق أندرويد خفيف بيشتغل من غير إنترنت."
+         data-en="YouSaKinG brings your local music, 250+ live radio stations and a full Quran library with 240+ reciters together in one light Android app that works offline.">
+         YouSaKinG بيجمع أغانيك اللي على جهازك، وأكثر من 250 محطة راديو مباشرة، ومكتبة قرآن كاملة بأكثر من 240 قارئ — في تطبيق أندرويد خفيف بيشتغل من غير إنترنت.</p>
+
+      <div class="cta">
+        <a class="btn btn-gold" id="mainDl" href="https://github.com/yousaking1985/YouSaKinG-Updates/releases/latest/download/YouSaKinG.apk">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span data-ar="تحميل البرنامج" data-en="Download the app">تحميل البرنامج</span>
+          <span class="sub">APK · <span id="sizeTxt">5.3 MB</span></span>
+        </a>
+        <a class="btn btn-ghost" href="#install" data-ar="طريقة التثبيت" data-en="How to install">طريقة التثبيت</a>
+      </div>
+
+      <ul class="meta">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="أندرويد" data-en="Android">أندرويد</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="مجاني بالكامل" data-en="Completely free">مجاني بالكامل</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="يشتغل من غير إنترنت" data-en="Works offline">يشتغل من غير إنترنت</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="عربي وإنجليزي" data-en="Arabic & English">عربي وإنجليزي</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-art">
+      <div class="phone back"><img src="assets/shot-quran.webp" alt=""></div>
+      <div class="phone front"><img src="assets/shot-radio.webp" alt="YouSaKinG radio"></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="المميزات" data-en="FEATURES">المميزات</span>
+      <h2 data-ar="كل اللي محتاجه في مشغّل واحد" data-en="Everything you need in one player">كل اللي محتاجه في مشغّل واحد</h2>
+      <p data-ar="من أغانيك المحلية لمكتبة قرآن كاملة — من غير إعلانات ومن غير اشتراكات."
+         data-en="From your local files to a full Quran library — no ads, no subscriptions.">من أغانيك المحلية لمكتبة قرآن كاملة — من غير إعلانات ومن غير اشتراكات.</p>
+    </div>
+
+    <div class="features">
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div>
+        <h3 data-ar="مشغّل موسيقى كامل" data-en="Full music player">مشغّل موسيقى كامل</h3>
+        <p data-ar="ملفات ومجلدات، ألبومات وفنانين، قائمة انتظار، وتشغيل من غير إنترنت."
+           data-en="Files and folders, albums and artists, queue control, and offline playback.">ملفات ومجلدات، ألبومات وفنانين، قائمة انتظار، وتشغيل من غير إنترنت.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M8 16v-4a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6"/></svg></div>
+        <h3 data-ar="أكثر من 250 محطة راديو" data-en="250+ live radio stations">أكثر من 250 محطة راديو</h3>
+        <p data-ar="قرآن، أخبار، ماسبيرو، دراما، موسيقى ومنوعات، مطربين، رياضة وأجنبي — مقسّمة بأقسام."
+           data-en="Quran, news, Maspero, drama, music, singers, sports and foreign — organised in sections.">قرآن، أخبار، ماسبيرو، دراما، موسيقى ومنوعات، مطربين، رياضة وأجنبي — مقسّمة بأقسام.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg></div>
+        <h3 data-ar="مكتبة القرآن" data-en="Quran library">مكتبة القرآن</h3>
+        <p data-ar="أكثر من 240 قارئ برواياتهم، بحث بالسورة أو باسم القارئ، وحفظ آخر نقطة توقّف."
+           data-en="240+ reciters with their narrations, search by surah or reciter name, and a resume bookmark.">أكثر من 240 قارئ برواياتهم، بحث بالسورة أو باسم القارئ، وحفظ آخر نقطة توقّف.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h2v3H4zM8 8h2v10H8zM12 4h2v16h-2zM16 7h2v12h-2zM20 10h2v7h-2z"/></svg></div>
+        <h3 data-ar="إكوالايزر وتقوية الصوت" data-en="Equalizer &amp; booster">إكوالايزر وتقوية الصوت</h3>
+        <p data-ar="عشرة نطاقات تردد، صدى، تغيير السرعة، وتقوية صوت — مع إعدادات جاهزة لكل ذوق."
+           data-en="Ten-band EQ, reverb, speed control and a voice booster, with ready-made presets.">عشرة نطاقات تردد، صدى، تغيير السرعة، وتقوية صوت — مع إعدادات جاهزة لكل ذوق.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg></div>
+        <h3 data-ar="بحث وتحميل أونلاين" data-en="Search &amp; download online">بحث وتحميل أونلاين</h3>
+        <p data-ar="دور على أغنية أو مطرب وحمّلها من يوتيوب، Audius، Internet Archive، ألبوماتي، Deezer وiTunes."
+           data-en="Search a song or artist and download from YouTube, Audius, Internet Archive, Albumaty, Deezer and iTunes.">دور على أغنية أو مطرب وحمّلها من يوتيوب، Audius، Internet Archive، ألبوماتي، Deezer وiTunes.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18 4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 0 0-9"/></svg></div>
+        <h3 data-ar="ثيمات وألوان" data-en="Themes &amp; colors">ثيمات وألوان</h3>
+        <p data-ar="ثيمات جاهزة، ولون حر تختاره بنفسك، ووضع فاتح/داكن/أسود — والشكل بيتغيّر في البرنامج كله."
+           data-en="Ready-made themes, any custom color, and light/dark/black modes across the whole app.">ثيمات جاهزة، ولون حر تختاره بنفسك، ووضع فاتح/داكن/أسود — والشكل بيتغيّر في البرنامج كله.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/></svg></div>
+        <h3 data-ar="مؤقت نوم ووضع قيادة" data-en="Sleep timer &amp; drive mode">مؤقت نوم ووضع قيادة</h3>
+        <p data-ar="اقفل الصوت بعد مدة تحددها، ووضع قيادة بأزرار كبيرة وواضحة للعربية."
+           data-en="Stop playback after a set time, and a drive mode with big, clear buttons for the car.">اقفل الصوت بعد مدة تحددها، ووضع قيادة بأزرار كبيرة وواضحة للعربية.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5.5h3"/><path d="M9 11h6"/><path d="M9 14.5h6"/></svg></div>
+        <h3 data-ar="كارت الشاشة المقفولة والودجت" data-en="Lock screen card &amp; widget">كارت الشاشة المقفولة والودجت</h3>
+        <p data-ar="تحكّم كامل من غير ما تفتح البرنامج: تشغيل، تالي، وسابق، وشريط تقدّم بشكل البرنامج نفسه."
+           data-en="Full control without opening the app: play, next, previous and a progress bar, styled like the app.">تحكّم كامل من غير ما تفتح البرنامج: تشغيل، تالي، وسابق، وشريط تقدّم بشكل البرنامج نفسه.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="من جوه البرنامج" data-en="FROM THE APP">من جوه البرنامج</span>
+      <h2 data-ar="شوف الشكل قبل ما تحمّل" data-en="See it before you download">شوف الشكل قبل ما تحمّل</h2>
+      <p data-ar="لقطات من واجهة البرنامج نفسه — نفس الشكل اللي هيقابلك على جهازك."
+         data-en="Screenshots from the app's own interface — the same look you get on your device.">لقطات من واجهة البرنامج نفسه — نفس الشكل اللي هيقابلك على جهازك.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><div class="phone"><img src="assets/shot-quran.webp" alt=""></div>
+        <figcaption data-ar="مكتبة القرآن" data-en="Quran library">مكتبة القرآن</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/shot-radio.webp" alt=""></div>
+        <figcaption data-ar="الراديو" data-en="Radio">الراديو</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/shot-player.webp" alt=""></div>
+        <figcaption data-ar="المشغل" data-en="Player">المشغل</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/shot-sound.webp" alt=""></div>
+        <figcaption data-ar="الصوت والإكوالايزر" data-en="Sound &amp; equalizer">الصوت والإكوالايزر</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2 data-ar="بيحدّث نفسه من جوه البرنامج" data-en="It updates itself from inside the app">بيحدّث نفسه من جوه البرنامج</h2>
+        <p data-ar="لما ينزل إصدار جديد، البرنامج بيقولّك ويحمّله وينصّبه من غير ما ترجع للموقع. والنسخة اللي هتنزّلها من هنا دايمًا آخر نسخة منشورة."
+           data-en="When a new version is out, the app tells you, downloads and installs it without coming back here. The download on this page always serves the newest published version.">لما ينزل إصدار جديد، البرنامج بيقولّك ويحمّله وينصّبه من غير ما ترجع للموقع. والنسخة اللي هتنزّلها من هنا دايمًا آخر نسخة منشورة.</p>
+      </div>
+      <div class="vbox">
+        <div class="vrow"><span data-ar="آخر إصدار" data-en="Latest version">آخر إصدار</span><b id="vName">5.3.8</b></div>
+        <div class="vrow"><span data-ar="تاريخ النشر" data-en="Released">تاريخ النشر</span><b id="vDate">7 ديسمبر 2026</b></div>
+        <div class="vrow"><span data-ar="حجم الملف" data-en="File size">حجم الملف</span><b id="vSize">5.3 MB</b></div>
+        <div class="vrow"><span data-ar="النظام" data-en="Platform">النظام</span><b data-ar="أندرويد" data-en="Android">أندرويد</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="أسئلة متكررة" data-en="FAQ">أسئلة متكررة</span>
+      <h2 data-ar="أسئلة بتتكرر" data-en="Common questions">أسئلة بتتكرر</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary data-ar="هل البرنامج مجاني؟" data-en="Is the app free?">هل البرنامج مجاني؟</summary>
+        <div class="ans" data-ar="أيوه، مجاني بالكامل — من غير إعلانات ومن غير اشتراكات."
+             data-en="Yes, completely free — no ads and no subscriptions.">أيوه، مجاني بالكامل — من غير إعلانات ومن غير اشتراكات.</div>
+      </details>
+      <details>
+        <summary data-ar="ليه مش موجود على Google Play؟" data-en="Why isn't it on Google Play?">ليه مش موجود على Google Play؟</summary>
+        <div class="ans" data-ar="البرنامج بينزل من هنا على طول كملف APK، وبيحدّث نفسه من جوه البرنامج لما ينزل إصدار جديد."
+             data-en="It's published here directly as an APK, and the app updates itself from inside when a new version is released.">البرنامج بينزل من هنا على طول كملف APK، وبيحدّث نفسه من جوه البرنامج لما ينزل إصدار جديد.</div>
+      </details>
+      <details>
+        <summary data-ar="هل بيشتغل من غير إنترنت؟" data-en="Does it work offline?">هل بيشتغل من غير إنترنت؟</summary>
+        <div class="ans" data-ar="أغانيك اللي على جهازك بتشتغل من غير إنترنت خالص. الراديو ومكتبة القرآن والبحث محتاجين اتصال."
+             data-en="Your music on the device plays fully offline. Radio, the Quran library and search need a connection.">أغانيك اللي على جهازك بتشتغل من غير إنترنت خالص. الراديو ومكتبة القرآن والبحث محتاجين اتصال.</div>
+      </details>
+      <details>
+        <summary data-ar="هخسر أغاني أو إعداداتي لو حدّثت؟" data-en="Will an update wipe my music or settings?">هخسر أغاني أو إعداداتي لو حدّثت؟</summary>
+        <div class="ans" data-ar="لا. التحديث بيركب فوق النسخة القديمة بنفس التوقيع، وبيفضل محتفظ بإعداداتك وأغانيك وثيماتك."
+             data-en="No. Updates install over the old version with the same signing key, keeping your settings, music and themes.">لا. التحديث بيركب فوق النسخة القديمة بنفس التوقيع، وبيفضل محتفظ بإعداداتك وأغانيك وثيماتك.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="التثبيت" data-en="INSTALL">التثبيت</span>
+      <h2 data-ar="التثبيت في 3 خطوات" data-en="Installing takes 3 steps">التثبيت في 3 خطوات</h2>
+      <p data-ar="البرنامج مش على Google Play، فبتنزّله ملف APK وتثبّته بنفسك — دقيقة واحدة."
+         data-en="The app isn't on Google Play, so you download an APK and install it yourself — about a minute.">البرنامج مش على Google Play، فبتنزّله ملف APK وتثبّته بنفسك — دقيقة واحدة.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3 data-ar="نزّل الملف" data-en="Download the file">نزّل الملف</h3>
+        <p data-ar="اضغط زر التحميل، هينزل ملف APK بحجم 5.3 ميجا تقريبًا."
+           data-en="Tap download and an APK of about 5.3 MB lands in your Downloads.">اضغط زر التحميل، هينزل ملف APK بحجم 5.3 ميجا تقريبًا.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3 data-ar="اسمح بالتثبيت" data-en="Allow the install">اسمح بالتثبيت</h3>
+        <p data-ar="لو ظهرت رسالة إن التثبيت من مصدر غير معروف، اختار «السماح» من الإعدادات اللي هتفتح."
+           data-en="If Android warns about installing from an unknown source, tap Allow in the settings it opens.">لو ظهرت رسالة إن التثبيت من مصدر غير معروف، اختار «السماح» من الإعدادات اللي هتفتح.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3 data-ar="ثبّت وافتح" data-en="Install and open">ثبّت وافتح</h3>
+        <p data-ar="لو عندك نسخة قديمة، التحديث بيركب فوقها من غير ما تضيع إعداداتك أو أغانيك."
+           data-en="If you already have an older copy, it updates in place without losing your settings or music.">لو عندك نسخة قديمة، التحديث بيركب فوقها من غير ما تضيع إعداداتك أو أغانيك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="dev" style="padding-top:0">
+  <div class="wrap">
+    <div class="devcard">
+      <img src="assets/icon-192.png" alt="YouSaKinG">
+      <div>
+        <div class="devname">YouSaKinG</div>
+        <div class="devsub" data-ar="تصميم وتطوير YouSa" data-en="Designed &amp; developed by YouSa">تصميم وتطوير YouSa</div>
+      </div>
+      <a class="btn btn-ghost sm" href="https://www.facebook.com/You5a" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="#1877F2"/><g transform="translate(7.15,4.2) scale(0.0305)"><path fill="#ffffff" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></g></svg>
+        <span data-ar="تابع الصفحة" data-en="Follow the page">تابع الصفحة</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/icon-192.png" alt=""><span>YouSaKinG</span></a>
+    <div class="foot-links">
+      <a href="https://github.com/yousaking1985" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/yousaking1985/YouSaKinG-Updates/releases" target="_blank" rel="noopener" data-ar="كل الإصدارات" data-en="All releases">كل الإصدارات</a>
+      <a href="#install" data-ar="التثبيت" data-en="Install">التثبيت</a>
+      <a class="fb" href="https://www.facebook.com/You5a" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="#1877F2"/><g transform="translate(7.15,4.2) scale(0.0305)"><path fill="#ffffff" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></g></svg>
+        <span data-ar="فيسبوك" data-en="Facebook">فيسبوك</span>
+      </a>
+    </div>
+    <div class="credit">
+      <div><span data-ar="تصميم وتطوير" data-en="Designed &amp; developed by">تصميم وتطوير</span> <b>YouSa</b></div>
+      <div><span dir="ltr">© 2026 YouSaKinG</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var APK = "https://github.com/yousaking1985/YouSaKinG-Updates/releases/latest/download/YouSaKinG.apk";
+  document.getElementById('navDl').href = APK;
+  document.getElementById('mainDl').href = APK;
+
+  var lang = 'ar';
+  function applyLang(l){
+    lang = l;
+    var html = document.documentElement;
+    html.lang = l; html.dir = l === 'en' ? 'ltr' : 'rtl';
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      var v = el.getAttribute('data-' + l);
+      if (v != null) el.innerHTML = v;
+    });
+    document.getElementById('langBtn').textContent = l === 'en' ? 'عربي' : 'EN';
+    try { localStorage.setItem('ysk-lang', l); } catch(e){}
+    renderVersion(lastInfo);
+  }
+  document.getElementById('langBtn').addEventListener('click', function(){
+    applyLang(lang === 'en' ? 'ar' : 'en');
+  });
+  try { var saved = localStorage.getItem('ysk-lang'); if (saved === 'en') lang = 'en'; } catch(e){}
+
+  // Version info: read the newest published release from GitHub's public API.
+  var FALLBACK = {version:'5.3.8', date:'2026-12-07', size:'5.3 MB'};
+  var lastInfo = FALLBACK;
+
+  function fmtDate(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn',
+      {day:'numeric', month:'long', year:'numeric'});
+  }
+  function renderVersion(info){
+    info = info || FALLBACK;
+    var v = info.version, date = info.date ? fmtDate(info.date) : '';
+    var chip = document.getElementById('verChip');
+    chip.textContent = lang === 'en'
+      ? ('Version ' + v + (date ? ' · ' + date : ''))
+      : ('الإصدار ' + v + (date ? ' · ' + date : ''));
+    document.getElementById('vName').textContent = v;
+    document.getElementById('vDate').textContent = date || '—';
+    if (info.size) {
+      document.getElementById('vSize').textContent = info.size;
+      document.getElementById('sizeTxt').textContent = info.size;
+    }
+  }
+  renderVersion(FALLBACK);
+  applyLang(lang);
+
+  fetch('https://api.github.com/repos/yousaking1985/YouSaKinG-Updates/releases/latest', {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rel){
+      if (!rel || !rel.tag_name) return;
+      var m = /v?([0-9]+\.[0-9]+(?:\.[0-9]+)?)/.exec(rel.tag_name);
+      var asset = (rel.assets || []).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
+      lastInfo = {
+        version: m ? m[1] : rel.tag_name,
+        date: rel.published_at,
+        size: asset ? (asset.size / 1048576).toFixed(1) + ' MB' : null
+      };
+      renderVersion(lastInfo);
+    })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
