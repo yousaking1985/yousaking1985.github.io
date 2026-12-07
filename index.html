@@ -113,7 +113,7 @@ h1 span{color:var(--gold)}
 .shot figcaption{margin-top:16px; color:var(--muted); font-size:13.5px}
 
 .slider{position:relative; padding-top:10px; max-width:420px; margin:0 auto}
-.sl-viewport{position:relative; height:496px; overflow:hidden}
+.sl-viewport{position:relative; height:496px; overflow:hidden; touch-action:pan-y}
 .sl-track{display:flex; height:100%; will-change:transform;
   transition:transform .6s cubic-bezier(.22,.61,.36,1)}
 .slide{flex:0 0 100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-start}
@@ -334,7 +334,7 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
       <p data-ar="لقطات من واجهة البرنامج نفسه — نفس الشكل اللي هيقابلك على جهازك."
          data-en="Screenshots from the app's own interface — the same look you get on your device.">لقطات من واجهة البرنامج نفسه — نفس الشكل اللي هيقابلك على جهازك.</p>
     </div>
-    <div class="slider" data-slider data-interval="4000" role="group" aria-roledescription="carousel" aria-label="شاشات البرنامج">
+    <div class="slider" data-slider data-interval="3000" role="group" aria-roledescription="carousel" aria-label="شاشات البرنامج">
       <div class="sl-viewport">
         <div class="sl-track">
         <figure class="shot slide on"><div class="phone"><img src="assets/shot-player.webp" data-src-ar="assets/shot-player.webp" data-src-en="assets/en/shot-player.webp" data-src-ar="assets/shot-player.webp" data-src-en="assets/en/shot-player.webp" alt="" width="560" height="1244"></div>
@@ -364,7 +364,7 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
       <p data-ar="البرنامج بيجي بألوان جاهزة — تغيّرها في أي وقت من تبويب «المظهر»، والشكل كله بيتغير معاها."
          data-en="The app comes with ready-made colors — switch them anytime from the Appearance tab and the whole look follows.">البرنامج بيجي بألوان جاهزة — تغيّرها في أي وقت من تبويب «المظهر»، والشكل كله بيتغير معاها.</p>
     </div>
-    <div class="slider" data-slider data-interval="3000" role="group" aria-roledescription="carousel" aria-label="ألوان البرنامج">
+    <div class="slider" data-slider data-interval="2000" role="group" aria-roledescription="carousel" aria-label="ألوان البرنامج">
       <div class="sl-viewport">
         <div class="sl-track">
         <figure class="shot slide on"><div class="phone"><img src="assets/theme-yousa.webp" data-src-ar="assets/theme-yousa.webp" data-src-en="assets/en/theme-yousa.webp" alt="" width="560" height="1244"></div>
@@ -655,8 +655,42 @@ footer{border-top:1px solid var(--line); padding:34px 0 44px; margin-top:20px}
     root.addEventListener('mouseleave', release);
     root.addEventListener('focusin', function(){ hold(5000); });
     root.addEventListener('focusout', release);
-    root.addEventListener('touchstart', function(){ hold(5000); }, {passive:true});
-    root.addEventListener('touchend', function(){ hold(5000); }, {passive:true});
+    var sx = 0, sy = 0, drag = false, horiz = false, dx = 0;
+    function basePx(){ return i * 100 * (rtl() ? 1 : -1); }
+    root.addEventListener('touchstart', function(e){
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+      drag = true; horiz = false; dx = 0;
+    }, {passive:true});
+    root.addEventListener('touchmove', function(e){
+      if (!drag) return;
+      var t = e.touches[0];
+      var mx = t.clientX - sx, my = t.clientY - sy;
+      if (!horiz){
+        if (Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my) * 1.2){ horiz = true; track.style.transition = 'none'; }
+        else if (Math.abs(my) > 12){ drag = false; return; }
+        else return;
+      }
+      if (e.cancelable) e.preventDefault();
+      dx = mx;
+      track.style.transform = 'translateX(' + (basePx() + dx) + 'px)';
+    }, {passive:false});
+    root.addEventListener('touchend', function(){
+      if (!drag) return;
+      drag = false;
+      if (!horiz){ hold(5000); return; }
+      var W = track.clientWidth || 1;
+      var threshold = Math.min(60, W * 0.18);
+      if (Math.abs(dx) >= threshold){
+        var forward = rtl() ? dx > 0 : dx < 0;
+        show(i + (forward ? 1 : -1));
+      } else {
+        place(true);
+      }
+      track.style.transition = '';
+      dx = 0; horiz = false;
+      hold(5000);
+    }, {passive:true});
+    root.addEventListener('touchcancel', function(){ drag = false; horiz = false; dx = 0; track.style.transition = ''; place(true); }, {passive:true});
     root.addEventListener('keydown', function(e){
       if (e.key === 'ArrowLeft') { show(i + (rtl() ? 1 : -1)); hold(5000); e.preventDefault(); }
       else if (e.key === 'ArrowRight') { show(i + (rtl() ? -1 : 1)); hold(5000); e.preventDefault(); }
